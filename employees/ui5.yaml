@@ -42,3 +42,4 @@ builder:
         debug: true
         transformModulesToUI5:
           overridesToOverride: true
+    

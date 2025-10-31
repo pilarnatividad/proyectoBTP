@@ -7,7 +7,7 @@ import ResourceBundle from "sap/base/i18n/ResourceBundle";
 import ResourceModel from "sap/ui/model/resource/ResourceModel";
 import History from "sap/ui/core/routing/History";
 import EventBus from "sap/ui/core/EventBus";
-
+import * as XLSX from "xlsx";
 /**
  * @namespace com.logaligroup.employees.controller
  */
@@ -33,6 +33,10 @@ export default class BaseController extends Controller {
     public getResourceBundle() : ResourceBundle {
         let model = this.getOwnerComponent()?.getModel("i18n") as ResourceModel;
         return model.getResourceBundle() as ResourceBundle;
+    }
+
+    public getText(key: string, args?: any[]): string  {
+       return this.getResourceBundle().getText(key, args);
     }
 
     public onNavToBack() : void {

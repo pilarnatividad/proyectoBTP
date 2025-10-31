@@ -20,6 +20,7 @@ export default class App extends BaseController {
 
      private loadCountries () : void {
         const model = new JSONModel();
+        model.setSizeLimit(250);
         model.loadData("../model/Countries.json");
         this.setModel(model, "countries");
     }
